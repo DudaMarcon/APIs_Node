@@ -5,12 +5,12 @@ let funcionarios = [
     {
         id: 1,
         nome: "Predo Borges",
-        descricao: "2°DS/AMS"
+        descricao: "Chefe de todos"
     },
     {
         id: 2,
         nome: "Lucas Borges",
-        descricao: "2°DS/AMS"
+        descricao: "Secretário do chefe"
     }
 ];
 
@@ -74,4 +74,19 @@ router.put("/:id", (req, res) => {
         funcionario
     });
 });
+
+//excluir registro
+router.delete("/:id", (req, res) => { 
+    let id = parseInt(req.params.id);
+    let indice = funcionarios.findIndex((c) => c.id === id);
+
+    if (indice === -1) {
+        return res.status(404).json({mensagem: "Funcionário não encontrado"});
+    } 
+
+    funcionarios.splice(indice, 1);
+
+    res.json({mensagem: "Funcionário removido com sucesso"});
+});
+
 module.exports = router;

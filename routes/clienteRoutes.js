@@ -74,4 +74,19 @@ router.put("/:id", (req, res) => {
         cliente
     });
 });
+
+//excluir registro
+router.delete("/:id", (req, res) => { 
+    let id = parseInt(req.params.id);
+    let indice = clientes.findIndex((c) => c.id === id);
+
+    if (indice === -1) {
+        return res.status(404).json({mensagem: "Cliente não encontrado"});
+    } 
+
+    clientes.splice(indice, 1);
+
+    res.json({mensagem: "Cliente removido com sucesso"});
+});
+
 module.exports = router;

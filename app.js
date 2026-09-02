@@ -10,11 +10,13 @@ app.use(express.urlencoded({ extended: true }));
 const clienteRoutes = require("./routes/clienteRoutes");
 const fornecedorRoutes = require("./routes/fornecedorRoutes");
 const funcionarioRoutes = require("./routes/funcionarioRoutes");
+const alunoRoutes = require("./routes/alunoRoutes");
 
 // Prefixo das rotas
 app.use("/cliente", clienteRoutes);
 app.use("/fornecedor", fornecedorRoutes);
 app.use("/funcionario", funcionarioRoutes);
+app.use("/aluno", alunoRoutes);
 
 // Rota principal
 app.get("/", (req, res) => {

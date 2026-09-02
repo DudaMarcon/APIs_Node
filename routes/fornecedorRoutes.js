@@ -5,12 +5,12 @@ let fornecedores = [
     {
         id: 1,
         nome: "Vinicius Drigo Binatto",
-        descricao: "2°DS/AMS"
+        descricao: "Fornecedor de componentes elétricos"
     },
     {
         id: 2,
         nome: "Isabela Stetz",
-        descricao: "2°DS/AMS"
+        descricao: "Fornecedora de cana-de-açucar"
     }
 ];
 
@@ -74,4 +74,19 @@ router.put("/:id", (req, res) => {
         fornecedor
     });
 });
+
+//excluir registro
+router.delete("/:id", (req, res) => { 
+    let id = parseInt(req.params.id);
+    let indice = fornecedores.findIndex((c) => c.id === id);
+
+    if (indice === -1) {
+        return res.status(404).json({mensagem: "Fornecedor não encontrado"});
+    } 
+
+    fornecedores.splice(indice, 1);
+
+    res.json({mensagem: "Fornecedor removido com sucesso"});
+});
+
 module.exports = router;
